@@ -2,8 +2,9 @@ import ChangeHeroExchange from './ChangeHeroExchange.js';
 import ChangeNOWExchange from './ChangeNOWExchange.js';
 import ChangellyExchange from './ChangellyExchange.js';
 import ExchangeStorage from '../storage/ExchangeStorage.js';
+import FswapExchange from './FswapExchange.js';
 import LetsExchange from './LetsExchange.js';
-import WhyNot from './WhyNot.js';
+import WhyNotExchange from './WhyNotExchange.js';
 
 import {
   Amount,
@@ -29,7 +30,14 @@ export default class Exchanges {
       ...config,
       baseURL: this.#account.getBaseURL('swap'),
     });
-    for (const Exchange of [ChangellyExchange, ChangeNOWExchange, ChangeHeroExchange, LetsExchange, WhyNot]) {
+    for (const Exchange of [
+      ChangellyExchange,
+      ChangeNOWExchange,
+      ChangeHeroExchange,
+      LetsExchange,
+      WhyNotExchange,
+      FswapExchange]
+    ) {
       this.#exchanges.push(new Exchange({ request: this.#request, account }));
     }
   }
