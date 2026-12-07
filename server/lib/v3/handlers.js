@@ -8,7 +8,6 @@ import github from '../github.js';
 import mecto from '../mecto.js';
 import moonpay from '../moonpay.js';
 import openalias from '../openalias.js';
-import ramps from './ramps/index.js';
 import semver from 'semver';
 import storage from '../storage.js';
 import { verifyReq } from '../utils.js';
@@ -403,24 +402,4 @@ export async function changellyGetTransactions(req, res) {
     req.query.offset
   );
   res.status(200).send(data);
-}
-
-export async function getRamps(req, res) {
-  const data = await ramps.getRamps(
-    req.query.countryCode,
-    req.query.crypto,
-    req.query.address
-  );
-  res.status(200).send(data);
-}
-
-export async function getBtcDirectBuyWidget(req, res) {
-  const envSuffix = `${process.env.NODE_ENV === 'production' ? '' : '-sandbox'}`;
-  res.render('btcdirectBuy', {
-    apiKey: process.env.BTCDIRECT_API_KEY,
-    envSuffix,
-    address: req.query.address,
-    baseCurrency: req.query.baseCurrency,
-    fiatAmount: 300,
-  });
 }
