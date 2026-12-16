@@ -1,6 +1,6 @@
 import { errors } from '@coinspace/cs-common';
 
-export function parseCryptoURI(uri) {
+export function parseCryptoURI(uri, crypto) {
   try {
     if (!uri.includes(':')) {
       uri = `crypto:${uri}`;
@@ -25,6 +25,15 @@ export function parseCryptoURI(uri) {
       if (parsed.searchParams.has('dt')) {
         // https://github.com/XRPLF/XRPL-Standards/tree/master/XLS-0002d-destination-information
         data.destinationTag = parsed.searchParams.get('dt');
+      }
+      // https://solana.com/developers/docs/tools/solana-pay/specification/version1-1
+      if (data.scheme === 'solana') {
+        const splToken = parsed.searchParams.get('spl-token');
+        if (splToken) data.scheme = 'spl-token';
+        const tokenMismatch = splToken
+          ? splToken !== crypto?.address
+          : crypto?.type === 'token' && crypto?.platform === 'solana';
+        if (tokenMismatch) data.amount = '0';
       }
     }
     return data;

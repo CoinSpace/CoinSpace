@@ -16,7 +16,7 @@ export default {
   methods: {
     scan({ data }) {
       try {
-        const parsed = parseCryptoURI(data);
+        const parsed = parseCryptoURI(data, this.$wallet.crypto);
         const temp = {
           address: parsed.address,
         };
