@@ -33,7 +33,7 @@ export function parseCryptoURI(uri, crypto) {
         const tokenMismatch = splToken
           ? splToken !== crypto?.address
           : crypto?.type === 'token' && crypto?.platform === 'solana';
-        if (tokenMismatch) data.amount = '0';
+        if (tokenMismatch) delete data.amount;
       }
     }
     return data;
