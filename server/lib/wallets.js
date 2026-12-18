@@ -49,7 +49,7 @@ const fidoAlgorithmIDs = [
   -259,
 ];
 
-async function register(walletId, deviceId, pinHash) {
+async function register(walletId, deviceId, pinHash, utm) {
   const wallets = db.collection(COLLECTION);
 
   const deviceToken = crypto.randomBytes(64).toString('hex');
@@ -65,6 +65,8 @@ async function register(walletId, deviceId, pinHash) {
       settings: {
         '1fa_wallet': true,
       },
+      date: new Date(),
+      ...utm ? { utm } : {},
     },
     $push: {
       devices: {

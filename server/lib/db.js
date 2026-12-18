@@ -25,6 +25,7 @@ await Promise.all([
   db.collection('wallets').createIndexes([
     { key: { username_sha: 1 }, background: true, unique: true, sparse: true },
     { key: { 'devices._id': 1 }, background: true, unique: true, sparse: true },
+    { key: { date: 1 }, background: true, sparse: true },
   ]),
   db.collection('releases').createIndexes([
     {

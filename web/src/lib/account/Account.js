@@ -278,6 +278,15 @@ export default class Account extends EventEmitter {
 
     this.#systemThemeMediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
     this.#systemThemeMediaQuery.addEventListener('change', this.#handleSystemThemeChange);
+    const params = new URLSearchParams(location.search);
+    const utm = Object.fromEntries(
+      ['source', 'medium', 'campaign', 'term', 'content']
+        .map((key) => [key, params.get(`utm_${key}`)?.slice(0, 100)])
+        .filter(([, value]) => value)
+    );
+    if (Object.keys(utm).length) {
+      this.#clientStorage.setUtm(utm);
+    }
   }
 
   async create(walletSeed, pin) {
@@ -305,6 +314,7 @@ export default class Account extends EventEmitter {
         walletId,
         deviceId,
         pinHash,
+        utm: this.#clientStorage.getUtm() || undefined,
       },
       seed: walletSeed,
       id: false,

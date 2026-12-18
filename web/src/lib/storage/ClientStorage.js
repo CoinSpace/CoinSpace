@@ -225,6 +225,17 @@ export default class ClientStorage {
     this.#setItem('_cs_theme', theme);
   }
 
+  /**
+   * UTM
+   */
+
+  getUtm() {
+    return this.#getItem('_cs_utm', { type: OBJECT });
+  }
+
+  setUtm(utm) {
+    this.#setItem('_cs_utm', utm, { type: OBJECT });
+  }
 
   /**
    * Clean All!
@@ -232,7 +243,7 @@ export default class ClientStorage {
 
   clear() {
     for (const key in this.#localStorage) {
-      if (key && key.startsWith('_cs_') && !['_cs_language', '_cs_theme'].includes(key)) {
+      if (key && key.startsWith('_cs_') && !['_cs_language', '_cs_theme', '_cs_utm'].includes(key)) {
         this.#localStorage.removeItem(key);
       }
     }

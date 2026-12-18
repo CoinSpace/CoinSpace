@@ -46,7 +46,7 @@ export async function getCsFeeAddresses(req, res) {
 
 export async function register(req, res) {
   await verifyReq(req.body.walletId, req);
-  const info = await wallets.register(req.body.walletId, req.body.deviceId, req.body.pinHash);
+  const info = await wallets.register(req.body.walletId, req.body.deviceId, req.body.pinHash, req.body.utm);
   console.log('registered wallet: %s device: %s', req.body.walletId, req.body.deviceId);
   res.status(201).send(info);
 }

@@ -670,6 +670,8 @@ paths:
                   $ref: '#/components/schemas/Hex64String'
                 pinHash:
                   $ref: '#/components/schemas/Hex64String'
+                utm:
+                  $ref: '#/components/schemas/Utm'
               required:
                 - walletId
                 - deviceId
@@ -1436,6 +1438,25 @@ components:
           $ref: '#/components/schemas/Username'
       required:
         - username
+    Utm:
+      type: object
+      additionalProperties: false
+      properties:
+        source:
+          type: string
+          maxLength: 100
+        medium:
+          type: string
+          maxLength: 100
+        campaign:
+          type: string
+          maxLength: 100
+        term:
+          type: string
+          maxLength: 100
+        content:
+          type: string
+          maxLength: 100
     Version:
       type: string
       pattern: ^v.+$
