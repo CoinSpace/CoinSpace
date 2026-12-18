@@ -7,12 +7,14 @@ import {
 import { CsWallet } from '@coinspace/cs-common';
 
 import CsButton from '../../components/CsButton.vue';
+import CsButtonGroup from '../../components/CsButtonGroup.vue';
 import CsCryptoLogo from '../../components/CsCryptoLogo.vue';
 import CsFormDropdown from '../../components/CsForm/CsFormDropdown.vue';
 import CsFormGroup from '../../components/CsForm/CsFormGroup.vue';
 import CsFormTextareaReadonly from '../../components/CsForm/CsFormTextareaReadonly.vue';
 import CsStep from '../../components/CsStep.vue';
 import MainLayout from '../../layouts/MainLayout.vue';
+import TickIcon from '../../assets/svg/tick.svg';
 
 import { CardNoFundsError } from '../../lib/account/Cards.js';
 import { onShowOnHide } from '../../lib/mixins.js';
@@ -23,8 +25,10 @@ export default {
     CsFormTextareaReadonly,
     CsFormDropdown,
     CsButton,
+    CsButtonGroup,
     CsCryptoLogo,
     CsFormGroup,
+    TickIcon,
   },
   extends: CsStep,
   mixins: [onShowOnHide],
@@ -57,6 +61,7 @@ export default {
   data() {
     return {
       isLoading: false,
+      agreement: false,
       errors: {},
     };
   },
@@ -172,13 +177,29 @@ export default {
       />
     </CsFormGroup>
 
-    <CsButton
-      type="primary"
-      :isLoading="isLoading"
-      @click="confirm"
-    >
-      {{ $t('Continue') }}
-    </CsButton>
+    <CsButtonGroup>
+      <label class="&__agreement">
+        <input
+          v-model="agreement"
+          type="checkbox"
+          value="terms"
+          class="&__default-checkbox"
+        >
+        <div class="&__checkbox">
+          <TickIcon class="&__check" />
+        </div>
+        <!-- eslint-disable-next-line max-len -->
+        {{ $t('I agree to the immediate issuance of the virtual card and acknowledge that I lose my 14-day right of withdrawal once the card is issued.') }}
+      </label>
+      <CsButton
+        type="primary"
+        :isLoading="isLoading"
+        :disabled="agreement === false"
+        @click="confirm"
+      >
+        {{ $t('Continue') }}
+      </CsButton>
+    </CsButtonGroup>
   </MainLayout>
 </template>
 
@@ -188,6 +209,50 @@ export default {
 
     &__content {
       flex-grow: 1;
+    }
+
+    &__agreement {
+      @include text-sm;
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      cursor: pointer;
+      gap: var(--spacing-md);
+    }
+
+    &__default-checkbox {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+      &:checked ~ #{ $self }__checkbox {
+        border: none;
+        background-color: var(--color-primary-brand);
+        #{ $self }__check {
+          display: block;
+        }
+      }
+    }
+
+    &__checkbox {
+      display: flex;
+      width: var(--spacing-md);
+      height: var(--spacing-md);
+      flex-shrink: 0;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--color-neutral);
+      border-radius: 0.25rem;
+      margin-top: var(--spacing-2xs);
+    }
+
+    &__check {
+      display: none;
+      width: var(--spacing-md);
+      height: var(--spacing-md);
+
+      [stroke] {
+        stroke: var(--color-primary-button-text);
+      }
     }
   }
 </style>
