@@ -42,7 +42,7 @@ export default {
           } else if (this.transaction.action === Transaction.ACTION_SMART_CONTRACT_CALL) {
             return this.$t('Smart contract call');
           } else if (this.transaction.action === Transaction.ACTION_CARD_DEPOSIT) {
-            return this.$t('Card deposit');
+            return this.$t('Card service');
           }
         }
       }
