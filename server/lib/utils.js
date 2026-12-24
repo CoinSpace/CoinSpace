@@ -37,11 +37,10 @@ export async function verifyReq(key, req) {
       .importKey('raw', Buffer.from(key, 'hex'), { name: 'Ed25519' }, false, ['verify']);
     const data = Buffer.from(base.join(' '), 'utf8');
     const signature = Buffer.from(req.get('Signature'), 'hex');
-    if (crypto.verify(null, data, pubKey, signature)) {
-      return true;
-    } else {
-      return Promise.reject(createError(401, 'Invalid signature'));
-    }
+    const valid = await crypto.webcrypto.subtle
+      .verify('Ed25519', pubKey, signature, data);
+    if (valid) return true;
+    return Promise.reject(createError(401, 'Invalid signature'));
   } catch (err) {
     throw createError(400, err.message, { expose: false });
   }

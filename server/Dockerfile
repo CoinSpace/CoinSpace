@@ -1,4 +1,4 @@
-FROM node:20.11.1-alpine
+FROM node:26.15.1-alpine
 
 WORKDIR /server
 COPY package*.json /server/

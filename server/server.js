@@ -1,5 +1,4 @@
-import Integrations from '@sentry/integrations';
-import Sentry from '@sentry/node';
+import Sentry from './Sentry.js';
 import express from 'express';
 import { isHttpError } from 'http-errors';
 import middleware from './middleware.js';
@@ -8,18 +7,6 @@ import apiV3 from './lib/v3/api.js';
 import apiV4 from './lib/v4/api.js';
 
 const app = express();
-
-Sentry.init({
-  dsn: process.env.SENTRY_DSN,
-  environment: process.env.SENTRY_ENVIRONMENT,
-  release: `coin.server@${process.env.npm_package_version}`,
-  integrations: [
-    new Integrations.CaptureConsole({
-      levels: ['error'],
-    }),
-  ],
-});
-app.use(Sentry.Handlers.requestHandler());
 
 middleware.init(app);
 
@@ -49,7 +36,7 @@ function isAssetsPath(path) {
   return path.match(/\/assets\//);
 }
 
-app.use(Sentry.Handlers.errorHandler());
+Sentry.setupExpressErrorHandler(app);
 
 // eslint-disable-next-line no-unused-vars
 app.use((err, req, res, next) => {

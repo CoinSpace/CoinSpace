@@ -23,8 +23,7 @@
   },
   "dependencies": {
     "@coinspace/crypto-db": "^1.16.5",
-    "@sentry/integrations": "^6.17.3",
-    "@sentry/node": "^6.17.3",
+    "@sentry/node": "^10.8.0",
     "@simplewebauthn/server": "^8.2.0",
     "@simplewebauthn/server-1.0.0": "npm:@simplewebauthn/server@^1.0.0",
     "@unstoppabledomains/resolution": "^9.2.2",
@@ -53,8 +52,8 @@
     "nodemon": "^3.0.1"
   },
   "engines": {
-    "node": "^20.11.1",
-    "npm": "^10.0.0"
+    "node": "^26.15.1",
+    "npm": "^11.21.3"
   },
   "eslintConfig": {
     "root": true,
