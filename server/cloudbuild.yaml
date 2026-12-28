@@ -1,6 +1,6 @@
 steps:
 
-- name: 'node:20.11.1'
+- name: 'node:26.15.1'
   id: 'build web'
   env:
     - 'VITE_DISTRIBUTION=${_VITE_DISTRIBUTION}'
