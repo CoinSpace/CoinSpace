@@ -30,6 +30,22 @@ export default {
     };
   },
   methods: {
+    async parsePhone(value) {
+      const { parsePhoneNumberFromString } = await import('libphonenumber-js');
+      const phoneNumber = parsePhoneNumberFromString(value.startsWith('+') ? value : `+${value}`);
+      return phoneNumber?.isValid() ? phoneNumber : undefined;
+    },
+    async formatPhone() {
+      const value = this.phone;
+      if (!/\d/.test(value || '')) return;
+      const phoneNumber = await this.parsePhone(value);
+      if (this.phone !== value) return;
+      if (phoneNumber) {
+        this.phone = phoneNumber.formatInternational();
+      } else {
+        this.errors.phone = this.$t('Invalid value');
+      }
+    },
     async confirm() {
       this.isLoading = true;
       try {
@@ -37,9 +53,7 @@ export default {
         if (!isValidEmail(this.email)) {
           return this.errors.email = this.$t('Invalid email');
         }
-
-        const parsePhoneNumber = (await import('libphonenumber-js')).default;
-        const phoneNumber = parsePhoneNumber(this.phone);
+        const phoneNumber = await this.parsePhone(this.phone);
         if (!phoneNumber) {
           return this.errors.phone = this.$t('Invalid value');
         }
@@ -82,8 +96,9 @@ export default {
         :label="$t('Phone number')"
         :clear="true"
         :error="errors.phone"
-        inputmode="numeric"
+        inputmode="tel"
         @update:modelValue="errors.phone = undefined"
+        @focusout="formatPhone"
       />
     </CsFormGroup>
 
