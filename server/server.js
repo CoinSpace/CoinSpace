@@ -14,7 +14,6 @@ middleware.init(app);
 app.use('/api/v3', apiV3);
 app.use('/api/v4', apiV4);
 app.set('views', './views');
-app.set('view engine', 'ejs');
 
 if (process.env.IS_TOR !== 'true') {
   app.get('/.well-known/webauthn', (req, res) => {

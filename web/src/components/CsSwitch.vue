@@ -52,16 +52,13 @@ export default {
 
     &__slider {
       position: absolute;
-      top: 0;
-      right: 0;
-      bottom: 0;
-      left: 0;
       width: 100%;
       height: 100%;
       border-radius: var(--spacing-lg);
       margin: 0;
       appearance: none;
       background-color: var(--color-neutral);
+      inset: 0;
       transition: all 0.1s ease-out;
 
       &::before {

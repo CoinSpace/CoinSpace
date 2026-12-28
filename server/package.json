@@ -33,7 +33,6 @@
     "body-parser": "^1.18.1",
     "cors": "^2.8.5",
     "delay": "^5.0.0",
-    "ejs": "^2.6.1",
     "expiry-map": "^2.0.0",
     "express": "^4.15.4",
     "express-openapi-validator": "^4.13.1",
@@ -71,5 +70,10 @@
       "requireConfigFile": false,
       "sourceType": "module"
     }
+  },
+  "allowScripts": {
+    "@scarf/scarf@1.4.0": true,
+    "cbor-extract@2.2.3": true,
+    "fsevents@2.3.3": true
   }
 }

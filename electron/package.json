@@ -46,5 +46,9 @@
   "dependencies": {
     "@sentry/electron": "^7.5.0",
     "electron-log": "^5.0.0"
+  },
+  "allowScripts": {
+    "electron@38.7.2": true,
+    "electron-winstaller@5.4.0": true
   }
 }

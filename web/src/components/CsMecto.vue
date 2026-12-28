@@ -96,8 +96,7 @@ export default {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      column-gap: var(--spacing-xs);
-      row-gap: var(--spacing-3xl);
+      gap: var(--spacing-3xl) var(--spacing-xs);
     }
 
     &__user {
