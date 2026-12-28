@@ -49,6 +49,13 @@
   },
   "allowScripts": {
     "electron@38.7.2": true,
-    "electron-winstaller@5.4.0": true
+    "electron-winstaller@5.4.0": true,
+    "fs-xattr@0.3.1": true,
+    "macos-alias@0.2.12": true
+  },
+  "overrides": {
+    "extract-zip": {
+      "yauzl": "^3.4.0"
+    }
   }
 }
