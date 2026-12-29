@@ -64,8 +64,19 @@ export default class BaseExchange {
   static EXTRA_ID = [
     'xrp@ripple',
     'stellar@stellar',
+    'toncoin@toncoin',
     'stacks@stacks',
     'iost@iost',
+    'canton@canton',
+    'cosmos@cosmos',
+    'crypto-com-coin@cronos',
+    'fetch-ai@fetch-ai',
+    'hedera-hashgraph@hedera-hashgraph',
+    'injective-protocol@injective-protocol',
+    'tia@tia',
+    'internet-computer@internet-computer',
+    'thorchain@thorchain',
+    'algorand@algorand',
   ];
 
   get id() {

@@ -108,7 +108,7 @@ export default {
             alias,
             extraId,
           });
-          if (BaseExchange.EXTRA_ID.includes(this.storage.to.crypto._id) && extraId === undefined) {
+          if (BaseExchange.EXTRA_ID.includes(this.storage.to.platform._id) && extraId === undefined) {
             this.next('meta');
           } else {
             this.next('confirm');

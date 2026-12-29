@@ -36,7 +36,7 @@ export default {
               ? this.$account.wallet(this.storage.to.crypto._id).address
               : this.storage.address,
             extraId: (this.storage.address !== 'your wallet'
-              && BaseExchange.EXTRA_ID.includes(this.storage.to.crypto._id))
+              && BaseExchange.EXTRA_ID.includes(this.storage.to.platform._id))
               ? this.storage.extraId : undefined,
             refundAddress: this.$wallet.address,
           });
@@ -56,10 +56,13 @@ export default {
           if (this.$wallet.isGasLimitSupported) {
             options.gasLimit = this.$wallet.gasLimit;
           }
-          if (this.$wallet.crypto._id === 'xrp@ripple') {
+          if (this.$wallet.platform._id === 'xrp@ripple') {
             options.meta = { destinationTag: exchange.extraId };
           }
-          if (this.$wallet.crypto._id === 'stellar@stellar') {
+          if (this.$wallet.platform._id === 'stellar@stellar') {
+            options.meta = { memo: exchange.extraId };
+          }
+          if (this.$wallet.platform._id === 'toncoin@toncoin') {
             options.meta = { memo: exchange.extraId };
           }
           const id = await this.$wallet.createTransaction(options, walletSeed);
