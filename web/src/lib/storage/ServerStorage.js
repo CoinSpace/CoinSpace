@@ -45,8 +45,8 @@ export default class ServerStorage {
       }));
     }
     if (data) {
-      this.#json = decrypt(data, this.#key);
-      this.#storage = JSON.parse(this.#json);
+      this.#storage = JSON.parse(decrypt(data, this.#key));
+      this.#json = stringify(this.#storage);
     } else {
       this.#storage = this.defaults;
       this.#json = stringify(this.#storage);
@@ -74,9 +74,8 @@ export default class ServerStorage {
       });
       // nothing has been saved yet
       if (!data) return;
-      const json = decrypt(data, this.#key);
-      this.#storage = JSON.parse(json);
-      this.#json = json;
+      this.#storage = JSON.parse(decrypt(data, this.#key));
+      this.#json = stringify(this.#storage);
     } finally {
       this.#status = 'ready';
     }
