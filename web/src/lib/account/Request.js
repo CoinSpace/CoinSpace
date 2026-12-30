@@ -29,7 +29,7 @@ export default class Request {
     this.#axios = axios;
   }
 
-  async request(config = {}) {
+  async request({ seed, ...config } = {}) {
     if (config.baseURL) {
       config.url = combineURLs(config.baseURL, config.url);
       delete config.baseURL;
@@ -39,7 +39,7 @@ export default class Request {
     } else {
       config.method = config.method.toLowerCase();
     }
-    const id = this.#resolveId(config);
+    const id = this.#resolveId(config, seed);
     if (id) config.params = { ...config.params, id };
     if (config.params) {
       config.url = buildURL(config.url, config.params);
@@ -47,12 +47,12 @@ export default class Request {
     }
 
     const date = (new Date()).toUTCString();
-    config.headers = config.headers || {};
+    config.headers = { ...config.headers };
     config.headers['X-Release'] = this.#release;
     config.headers['X-Date'] = date;
 
-    if (config.seed) {
-      if (!(config.seed instanceof Uint8Array)) {
+    if (seed) {
+      if (!(seed instanceof Uint8Array)) {
         throw new TypeError('seed must be Uint8Array');
       }
 
@@ -67,7 +67,7 @@ export default class Request {
         base.push(hex.encode(sha256(body)));
       }
 
-      const signature = await ed25519.sign(new TextEncoder().encode(base.join(' ')), config.seed, {
+      const signature = await ed25519.sign(new TextEncoder().encode(base.join(' ')), seed, {
         privLengthCheck: false,
       });
       config.headers['Signature'] = hex.encode(signature);
@@ -88,10 +88,10 @@ export default class Request {
     }
   }
 
-  #resolveId(config) {
+  #resolveId(config, seed) {
     if (config.id === false) return;
     if (config.id === true) return this.#clientStorage.getId();
     if (config.id !== undefined) return config.id;
-    if (config.seed) return this.#clientStorage.getId();
+    if (seed) return this.#clientStorage.getId();
   }
 }

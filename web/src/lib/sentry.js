@@ -20,7 +20,7 @@ export function setSentryUser() {
 }
 
 export function addSentryVueIntegration(app) {
-  Sentry.addIntegration(Sentry.vueIntegration({ app }));
+  Sentry.addIntegration(Sentry.vueIntegration({ app, attachProps: false }));
 }
 
 Sentry.init({
