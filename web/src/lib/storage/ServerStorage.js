@@ -55,6 +55,33 @@ export default class ServerStorage {
     this.#status = 'ready';
   }
 
+  /**
+   * Replace local data with the latest data from the server.
+   * Unsaved local changes are discarded.
+   * Used by cs-monero-wallet.
+   */
+  async refresh() {
+    if (this.#status !== 'ready') {
+      throw new Error('ServerStorage not ready');
+    }
+    // data is still readable while refreshing
+    this.#status = 'refreshing';
+    try {
+      const { data } = await this.#request({
+        url: this.#url,
+        method: 'get',
+        seed: 'device',
+      });
+      // nothing has been saved yet
+      if (!data) return;
+      const json = decrypt(data, this.#key);
+      this.#storage = JSON.parse(json);
+      this.#json = json;
+    } finally {
+      this.#status = 'ready';
+    }
+  }
+
   async save() {
     if (this.#status !== 'ready') {
       throw new Error('ServerStorage not ready');
@@ -82,7 +109,7 @@ export default class ServerStorage {
   }
 
   get(key) {
-    if (this.#status !== 'ready') {
+    if (this.#status !== 'ready' && this.#status !== 'refreshing') {
       throw new Error('ServerStorage not ready');
     }
     if (key === undefined) {
