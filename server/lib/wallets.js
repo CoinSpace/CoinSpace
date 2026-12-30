@@ -436,8 +436,8 @@ async function removeWallet(device) {
 }
 
 async function getDevice(deviceId) {
-  if (!deviceId) {
-    throw createError(400, 'Unknown wallet');
+  if (typeof deviceId !== 'string' || !/^[a-f0-9]{64}$/.test(deviceId)) {
+    throw createError(400, 'Invalid device id');
   }
   const wallets = db.collection(COLLECTION);
   const wallet = await wallets.findOne({
