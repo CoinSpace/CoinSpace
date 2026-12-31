@@ -8,6 +8,7 @@ import apiV4 from './lib/v4/api.js';
 
 const app = express();
 
+app.set('query parser', 'simple');
 middleware.init(app);
 
 // API routes
