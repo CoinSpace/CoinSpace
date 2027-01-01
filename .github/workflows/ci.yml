@@ -208,6 +208,8 @@ jobs:
           flatpak update
           # some flatpak deps need git protocol.file.allow
           git config --global protocol.file.allow always
+          # the same commit gives the same build time
+          echo "SOURCE_DATE_EPOCH=$(git log -1 --format=%ct)" >> "$GITHUB_ENV"
       - name: Install JDK
         if: ${{ matrix.VITE_PLATFORM == 'android' }}
         uses: actions/setup-java@v6
