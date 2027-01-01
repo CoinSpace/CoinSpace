@@ -276,6 +276,10 @@ export default {
             '--device=all',
           ],
           mimeType: schemes.map((scheme) => `x-scheme-handler/${scheme}`),
+          // otherwise flatpak-builder records the time of the build in /app/manifest.json
+          extraFlatpakBuilderArgs: process.env.SOURCE_DATE_EPOCH
+            ? [`--override-source-date-epoch=${process.env.SOURCE_DATE_EPOCH}`]
+            : [],
         },
         rename(dest/*, src*/) {
           return path.join(dest, `${pkg.productName}.flatpak`);
